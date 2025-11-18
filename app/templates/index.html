@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital PQRS Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Remove the internal styles and link to external CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+    <!-- Header -->
+    <div class="dashboard-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col">
+                    <h1 class="h3 mb-0">Digital PQRS Dashboard</h1>
+                    <p class="mb-0">PC Line ITC - Real-Time Quality Monitoring</p>
+                </div>
+                <div class="col-auto">
+                    <span id="current-time" class="badge bg-light text-dark fs-6"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Main Content Row -->
+        <div class="row">
+            <!-- Left Column - Charts and Trends -->
+            <div class="col-lg-8">
+                <!-- Hourly Product Quality Score -->
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-chart-line me-2"></i>Hourly Product Quality Score
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <canvas id="qualityScoreChart"></canvas>
+                        </div>
+                        <div class="time-axis" id="time-axis"></div>
+                    </div>
+                </div>
+
+                <!-- Hourly Defect Trends -->
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-chart-bar me-2"></i>Hourly Defect Trends (% of Spec Limit)
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="chart-container">
+                                    <canvas id="defectTrendsChart"></canvas>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card bg-light">
+                                    <div class="card-body">
+                                        <h6 class="card-title">Current Status</h6>
+                                        <div id="current-defect-status">
+                                            <!-- Will be populated by JavaScript -->
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card mt-3">
+                                    <div class="card-header bg-warning text-dark">
+                                        <i class="fas fa-exclamation-triangle me-2"></i>Actions for Internal Discoloration
+                                    </div>
+                                    <div class="card-body">
+                                        <ol class="action-list mb-0">
+                                            <li>Improve raw potato storage conditions</li>
+                                            <li>Enhance sorting and inspection of raw potatoes</li>
+                                            <li>Check for bruising during handling</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column - Alerts and Metrics -->
+            <div class="col-lg-4">
+                <!-- Live Alerts -->
+                <div class="card">
+                    <div class="card-header bg-warning text-dark">
+                        <i class="fas fa-bell me-2"></i>Live Alerts
+                    </div>
+                    <div class="card-body">
+                        <div id="live-alerts-container">
+                            <!-- Alerts will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quality Metrics -->
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-tachometer-alt me-2"></i>Quality Metrics
+                    </div>
+                    <div class="card-body">
+                        <div class="row" id="quality-metrics-container">
+                            <!-- Metrics will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Daily Summary -->
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-chart-pie me-2"></i>Daily Summary - Repetitive Losses
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="pareto-container">
+                                    <canvas id="defectParetoChart"></canvas>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <h6>Top 3 Loss Drivers</h6>
+                                <div class="list-group">
+                                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                                        #1 Complete Chip
+                                        <span class="badge bg-primary rounded-pill">7 occurrences</span>
+                                    </div>
+                                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                                        #2 Seasoning Coverage
+                                        <span class="badge bg-primary rounded-pill">7 occurrences</span>
+                                    </div>
+                                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                                        #3 Oversize Chip
+                                        <span class="badge bg-primary rounded-pill">7 occurrences</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
